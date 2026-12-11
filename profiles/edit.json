@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Grep", "Glob", "Edit", "Write",
+      "Bash(ls:*)", "Bash(git status:*)", "Bash(git diff:*)", "Bash(pytest:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/**)",
+      "Bash(sudo:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(rm -rf:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "claude-muse-hook" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "claude-muse-hook" }] }]
+  }
+}

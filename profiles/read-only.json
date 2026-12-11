@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": ["Read", "Grep", "Glob"],
+    "deny": [
+      "Read(**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/**)",
+      "Edit",
+      "Write",
+      "Bash"
+    ]
+  },
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "claude-muse-hook" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "claude-muse-hook" }] }]
+  }
+}
